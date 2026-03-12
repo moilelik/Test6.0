@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="24.0.0" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="DravkolVehicle" representedClassName="DravkolVehicle" syncable="YES">
+        <attribute name="fyrshenMake" optional="YES" attributeType="String"/>
+        <attribute name="gurtanModel" optional="YES" attributeType="String"/>
+        <attribute name="jexolId" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kelmitMileage" optional="NO" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="nexvanName" optional="NO" attributeType="String"/>
+        <attribute name="piltorNotes" optional="YES" attributeType="String"/>
+        <attribute name="qelvikUnit" optional="NO" attributeType="String" defaultValueString="km"/>
+        <attribute name="ryxtonYear" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="zelmitChecklists" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="FelvraChecklist" inverseName="bortanVehicle" inverseEntity="FelvraChecklist"/>
+        <relationship name="zelvikJournals" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="NyxkorJournal" inverseName="bortanVehicle" inverseEntity="NyxkorJournal"/>
+        <relationship name="zyrtolReminders" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="QelvraReminder" inverseName="bortanVehicle" inverseEntity="QelvraReminder"/>
+    </entity>
+    <entity name="FelvraChecklist" representedClassName="FelvraChecklist" syncable="YES">
+        <attribute name="fyltanDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="jexolId" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kelmitMileage" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="mexvanNotes" optional="YES" attributeType="String"/>
+        <attribute name="nexvanName" optional="NO" attributeType="String"/>
+        <attribute name="qyrtanStatus" optional="NO" attributeType="String" defaultValueString="draft"/>
+        <attribute name="ryxvanItems" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String: Any]"/>
+        <relationship name="bortanVehicle" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="DravkolVehicle" inverseName="zelmitChecklists" inverseEntity="DravkolVehicle"/>
+    </entity>
+    <entity name="NyxkorJournal" representedClassName="NyxkorJournal" syncable="YES">
+        <attribute name="fyltanDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="gelvikCategory" optional="NO" attributeType="String"/>
+        <attribute name="jexolId" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kelmitMileage" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="mexvanNotes" optional="YES" attributeType="String"/>
+        <attribute name="nexvanTitle" optional="NO" attributeType="String"/>
+        <attribute name="qelvanCost" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="ryxvanPhotos" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String]"/>
+        <attribute name="zyltanTags" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="[String]"/>
+        <relationship name="bortanVehicle" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="DravkolVehicle" inverseName="zelvikJournals" inverseEntity="DravkolVehicle"/>
+    </entity>
+    <entity name="QelvraReminder" representedClassName="QelvraReminder" syncable="YES">
+        <attribute name="fyltanDueDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="gelvikEnabled" optional="NO" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="jexolId" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="kelvikIntervalDays" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="kelvikIntervalKm" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="melvikLastDoneDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="melvikLastMileage" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="mexvanNotes" optional="YES" attributeType="String"/>
+        <attribute name="nexvanTitle" optional="NO" attributeType="String"/>
+        <attribute name="qyrtanStatus" optional="NO" attributeType="String" defaultValueString="active"/>
+        <attribute name="qyrtanType" optional="NO" attributeType="String"/>
+        <attribute name="ryxvanNotifyBefore" optional="NO" attributeType="Integer 32" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="zyltanRepeat" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="bortanVehicle" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="DravkolVehicle" inverseName="zyrtolReminders" inverseEntity="DravkolVehicle"/>
+    </entity>
+</model>
+
+
